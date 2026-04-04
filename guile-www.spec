@@ -1,8 +1,9 @@
+%undefine	_debugsource_packages
 Summary:	Guile WWW library
 Summary(pl.UTF-8):	Biblioteka WWW do Guile
 Name:		guile-www
 Version:	1.1.1
-Release:	2
+Release:	3
 License:	GPL
 Group:		Development/Languages/Scheme
 Source0:	ftp://ftp.gnu.org/pub/gnu/guile/%{name}-%{version}.tar.gz
