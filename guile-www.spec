@@ -2,14 +2,16 @@
 Summary:	Guile WWW library
 Summary(pl.UTF-8):	Biblioteka WWW do Guile
 Name:		guile-www
-Version:	1.1.1
-Release:	3
+Version:	2.42
+Release:	1
 License:	GPL
 Group:		Development/Languages/Scheme
-Source0:	ftp://ftp.gnu.org/pub/gnu/guile/%{name}-%{version}.tar.gz
-# Source0-md5:	134cc208f7b6fd30aa03bae90ce2f152
-URL:		http://www.gnu.org/software/guile/guile.html
+Source0:	https://download.savannah.gnu.org/releases/guile-www/%{name}-%{version}.tar.lz
+# Source0-md5:	442542631cf8edd19dd2441fe8513de9
+Patch0:		%{name}-option-ref.patch
+URL:		https://www.gnu.org/software/guile-www/
 BuildRequires:	guile-devel
+BuildRequires:	lzip
 Requires:	guile
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -23,6 +25,7 @@ mających za zadanie ułatwić programowanie HTTP, URL i CGI.
 
 %prep
 %setup -q
+%patch -P0 -p1
 
 %build
 %configure
@@ -33,6 +36,8 @@ rm -rf $RPM_BUILD_ROOT
 
 %{__make} install \
 	DESTDIR=$RPM_BUILD_ROOT
+
+rm $RPM_BUILD_ROOT%{_infodir}/dir
 
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -46,5 +51,5 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc AUTHORS ChangeLog NEWS README
-%{_datadir}/guile/www
+%{_datadir}/guile/site/www
 %{_infodir}/*.info*
